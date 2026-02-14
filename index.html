@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Will you be my Valentine?</title>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <main class="page-wrap">
+            <section class="card">
+                <h1 class="header_text">Will you be my Valentine?</h1>
+
+                <div class="gif_container">
+                    <img src="https://media.giphy.com/media/LnKonfpQ44fNvuGLkA/giphy.gif" alt="Cute animated illustration">
+                </div>
+
+                <div class="buttons" aria-label="answer buttons">
+                    <button class="btn" id="yesButton" onclick="nextPage()">Yes</button>
+                    <button class="btn" id="noButton">No</button>
+                </div>
+            </section>
+        </main>
+
+        <script>
+            const noBtn = document.getElementById('noButton');
+            const yesBtn = document.getElementById('yesButton');
+
+            function nextPage() {
+                window.location.href = 'yes.html';
+            }
+
+            // Move the No button to a random position inside the card
+            function moveButtonRandomly() {
+                const card = document.querySelector('.card');
+                const rect = card.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                const btnW = noBtn.offsetWidth;
+                const btnH = noBtn.offsetHeight;
+                const padding = 12;
+
+                const maxX = Math.max(0, rect.width - btnW - padding * 2);
+                const maxY = Math.max(0, rect.height - btnH - padding * 2 - 60); // leave space for header
+
+                const targetX = Math.floor(Math.random() * maxX) + padding;
+                const targetY = Math.floor(Math.random() * maxY) + padding + 40;
+
+                // current position of button relative to card
+                const currentX = btnRect.left - rect.left;
+                const currentY = btnRect.top - rect.top;
+
+                const dx = targetX - currentX;
+                const dy = targetY - currentY;
+
+                noBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+            }
+
+            // Slight nudge vs full move
+            let hoverCount = 0;
+            noBtn.addEventListener('mouseenter', () => {
+                hoverCount++;
+                if (hoverCount % 3 === 0) {
+                    moveButtonRandomly();
+                } else {
+                    noBtn.style.transform = 'translate(0, -10px)';
+                    setTimeout(() => { noBtn.style.transform = 'translate(0, 0)'; }, 300);
+                }
+            });
+
+            // Reset transforms on load/resize to keep layout predictable
+            function resetButton() { noBtn.style.transform = 'translate(0,0)'; }
+            window.addEventListener('load', resetButton);
+            window.addEventListener('resize', resetButton);
+        </script>
+    </body>
+</html>

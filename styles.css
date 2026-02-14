@@ -1,0 +1,63 @@
+:root{
+    --bg-1: #ffdee9;
+    --bg-2: #b5fff6;
+    --card-bg: rgba(255,255,255,0.9);
+    --accent: #ff8da6;
+    --muted: #6b6b6b;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    font-family: 'Nunito', system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial;
+    margin:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(135deg,var(--bg-1),var(--bg-2));
+}
+
+.page-wrap{width:100%;display:flex;align-items:center;justify-content:center;padding:32px}
+.card{
+    width:100%;
+    max-width:720px;
+    background: var(--card-bg);
+    border-radius:18px;
+    padding:28px;
+    box-shadow: 0 8px 30px rgba(11,20,35,0.12);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.header_text{
+    font-size:36px;
+    margin:6px 0 14px 0;
+    color:#333;
+    font-weight:800;
+}
+
+.gif_container{display:flex;justify-content:center;margin:8px 0 18px 0}
+.gif_container img{max-width:100%;height:auto;border-radius:12px}
+
+.buttons{display:flex;gap:16px;justify-content:center;align-items:center;margin-top:10px;min-height:48px;position:relative}
+.btn{
+    background: linear-gradient(180deg,var(--accent), #ff6f8f);
+    color:white;border:none;padding:12px 26px;border-radius:12px;font-size:16px;cursor:pointer;
+    box-shadow: 0 6px 18px rgba(255,120,150,0.18);transition:transform .18s ease, box-shadow .18s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(255,120,150,0.14)}
+
+/* Make No button participate in the layout; transforms will move it visually */
+#noButton{position:relative;transform:translate(0,0);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+#yesButton{position:relative}
+
+@media (max-width:520px){
+    .card{padding:20px}
+    .header_text{font-size:24px}
+    .btn{padding:10px 18px}
+    #noButton{right:16px;bottom:18px}
+}
+
+.muted{color:var(--muted);font-size:14px;margin-top:8px}
